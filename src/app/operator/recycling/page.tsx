@@ -43,9 +43,12 @@ export default function Recycling() {
   const save = async (r: WasteRequest, complete: boolean) => {
     if (!validate(r)) { toast.error("Please fix the recycling weights first."); return; }
     setBusy(idOf(r) + (complete ? "-done" : ""));
-    const body = { items: itemsOf(r).map((i, ix) => ({ categoryId: (i as any).categoryId || (typeof i.category === "object" ? i.category?._id : i.category),
+    const body = { items: itemsOf(r).map((i, ix) => ({ itemId: (i as any)._id, category: (i as any).categoryId || (typeof i.category === "object" ? i.category?._id : i.category),
+        categoryId: (i as any).categoryId || (typeof i.category === "object" ? i.category?._id : i.category),
         categoryName: itemName(i), actualWeight: actKg(i),
-        recyclableWeight: parseFloat(getRows(r)[ix].recyclable), nonRecyclableWeight: parseFloat(getRows(r)[ix].nonRecyclable) })),
+        recyclableKg: parseFloat(getRows(r)[ix].recyclable), nonRecyclableKg: parseFloat(getRows(r)[ix].nonRecyclable),
+        recyclableWeight: parseFloat(getRows(r)[ix].recyclable), nonRecyclableWeight: parseFloat(getRows(r)[ix].nonRecyclable),
+        recyclingCenter: center[idOf(r)] || undefined })),
       recyclingCenterId: center[idOf(r)] || undefined, centerId: center[idOf(r)] || undefined,
       notes: notes[idOf(r)] || undefined, processingNotes: notes[idOf(r)] || undefined,
       processingStatus: "PROCESSED", complete };

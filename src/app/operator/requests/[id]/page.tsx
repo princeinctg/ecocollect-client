@@ -41,7 +41,8 @@ export default function OperatorRequestDetails() {
     items.forEach((_, ix) => { const v = parseFloat(actual[ix]); if (!v || v <= 0) er[ix] = "Actual weight must be greater than 0 kg."; });
     setErrors(er); if (Object.keys(er).length) { setConfirmCollect(false); return; }
     setBusy("collect");
-    const body = { items: items.map((i, ix) => ({ categoryId: (i as any).categoryId || (typeof i.category === "object" ? i.category?._id : i.category),
+    const body = { items: items.map((i, ix) => ({ itemId: (i as any)._id, category: (i as any).categoryId || (typeof i.category === "object" ? i.category?._id : i.category),
+        categoryId: (i as any).categoryId || (typeof i.category === "object" ? i.category?._id : i.category),
         categoryName: itemName(i), actualWeight: parseFloat(actual[ix]), actualKg: parseFloat(actual[ix]) })),
       proofImage: proof.trim() || undefined, collectionProof: proof.trim() || undefined,
       collectionNotes: notes.trim() || undefined, notes: notes.trim() || undefined, collectedAt: new Date().toISOString() };
