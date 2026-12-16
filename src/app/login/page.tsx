@@ -29,7 +29,7 @@ function LoginForm() {
   const expressLogin = async (em: string, pw: string) => {
     const data: any = await post("/api/auth/login", { email: em, password: pw }, false);
     const token = data?.token || data?.data?.token || data?.accessToken || data?.data?.accessToken;
-    const user = objFrom(data, ["user"]);
+    const user = data?.data?.user || data?.user || objFrom(data, ["user"]);
     if (!token || !user?.email) throw new Error("Unexpected login response from server.");
     setAuth(token, { ...user, role: user.role || "customer" });
     toast.success(`Welcome back, ${user.name || "there"}!`);

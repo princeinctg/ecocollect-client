@@ -37,7 +37,7 @@ export default function Register() {
       try {
         const data: any = await post("/api/auth/register", payload, false);
         const token = data?.token || data?.data?.token;
-        const user = objFrom(data, ["user"]);
+        const user = data?.data?.user || data?.user || objFrom(data, ["user"]);
         if (token && user?.email) { setAuth(token, { ...user, role: "customer" }); toast.success("Account created! Welcome to EcoCollect."); router.push("/dashboard"); }
         else { toast.success("Account created! Please log in."); router.push("/login"); }
       } catch (e2: any) { toast.error(e2.message || err.message || "Registration failed. Try again."); }
