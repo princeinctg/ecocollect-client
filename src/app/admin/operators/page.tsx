@@ -64,7 +64,7 @@ export default function AdminOperators() {
             <th className="px-4 py-3">Operator</th><th className="px-4 py-3">Phone</th><th className="px-4 py-3">Assigned</th><th className="px-4 py-3">Completed</th><th className="px-4 py-3">Status</th><th className="px-4 py-3 text-right">Actions</th></tr></thead>
           <tbody>{c.pageRows.map((x: any) => <tr key={idOf(x)} className="border-b border-gray-50 last:border-0 hover:bg-eco-50/40">
             <td className="px-4 py-3"><div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-eco-600 font-bold text-white">{x.name?.[0]?.toUpperCase()}</span>
+              {x.image ? <img src={x.image} alt="" className="h-10 w-10 rounded-full object-cover" /> : <span className="flex h-10 w-10 items-center justify-center rounded-full bg-eco-600 font-bold text-white">{x.name?.[0]?.toUpperCase()}</span>}
               <div><p className="font-bold">{x.name}</p><p className="text-xs text-gray-500">{x.email}</p></div></div></td>
             <td className="px-4 py-3">{x.phone || "—"}</td>
             <td className="px-4 py-3">{statsOf(x).assigned ?? x.assignedRequests ?? x.totalAssigned ?? "—"}</td>
@@ -88,14 +88,14 @@ export default function AdminOperators() {
           <button className={btn} disabled={busy}>{busy && <Loader2 className="h-4 w-4 animate-spin" />}{editId ? "Save Changes" : "Create Operator"}</button></div>
       </form></Modal>
     <Modal open={!!view} onClose={() => setView(null)} title="Operator Details">
-      {view && <dl className="space-y-3 text-sm">
+      {view && <>{view.image && <img src={view.image} alt="" className="mb-4 h-24 w-24 rounded-full object-cover" />}<dl className="space-y-3 text-sm">
         {([["Name", view.name], ["Email", view.email], ["Phone", view.phone || "—"], ["Joined", fmtDate(view.createdAt)],
            ["Assigned requests", statsOf(view).assigned ?? view.assignedRequests ?? view.totalAssigned ?? "—"],
            ["Completed requests", statsOf(view).completed ?? view.completedRequests ?? "—"],
            ["Total collected", statsOf(view).totalCollectedKg ? `${statsOf(view).totalCollectedKg} kg` : "—"]] as const).map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4 border-b border-gray-50 pb-2.5"><dt className="text-gray-500">{k}</dt><dd className="font-semibold">{v}</dd></div>))}
         <div className="flex justify-between"><dt className="text-gray-500">Status</dt><dd><Badge value={isActive(view) ? "ACTIVE" : "INACTIVE"} /></dd></div>
-      </dl>}
+      </dl></>}
     </Modal>
     <Confirm open={!!toggle} busy={busy} title={toggle && isActive(toggle) ? "Deactivate operator?" : "Activate operator?"}
       confirmLabel={toggle && isActive(toggle) ? "Deactivate" : "Activate"}

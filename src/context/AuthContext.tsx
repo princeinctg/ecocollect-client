@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { authClient, clearTokenCache } from "@/lib/auth-client";
-import { TOKEN_KEY, USER_KEY } from "@/lib/api";
+import { TOKEN_KEY, USER_KEY, API_URL } from "@/lib/api";
 import { User, dashboardFor } from "@/lib/types";
 
 interface Ctx { user: User | null; loading: boolean; setAuth: (token: string, user: User) => void; refresh: () => Promise<void>; logout: () => Promise<void>; }
@@ -17,7 +17,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     try {
       const raw = localStorage.getItem(USER_KEY);
-      if (raw && localStorage.getItem(TOKEN_KEY)) { setUser(JSON.parse(raw)); return; }
+      const tok = localStorage.getItem(TOKEN_KEY);
+      if (raw && tok) {
+        setUser(JSON.parse(raw));
+        try {
+          const res = await fetch(`${API_URL}/api/auth/me`, { headers: { Authorization: `Bearer ${tok}` }, cache: "no-store" });
+          if (res.ok) { const d = await res.json(); const u = d?.data || d; if (u?.email) { const merged = { ...JSON.parse(raw), ...u }; setUser(merged); localStorage.setItem(USER_KEY, JSON.stringify(merged)); } }
+        } catch {}
+        return;
+      }
       const { data } = await authClient.getSession();
       if (data?.user) {
         const u: User = { id: data.user.id, name: data.user.name, email: data.user.email, image: data.user.image || undefined, role: ((data.user as any).role || "customer"), phone: (data.user as any).phone || "" };
