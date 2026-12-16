@@ -1,0 +1,44 @@
+"use client";
+import { createContext, useContext, useEffect, useState, ReactNode, useCallback } from "react";
+import { useRouter } from "next/navigation";
+import { authClient, clearTokenCache } from "@/lib/auth-client";
+import { TOKEN_KEY, USER_KEY } from "@/lib/api";
+import { User, dashboardFor } from "@/lib/types";
+
+interface Ctx { user: User | null; loading: boolean; setAuth: (token: string, user: User) => void; refresh: () => Promise<void>; logout: () => Promise<void>; }
+const AuthCtx = createContext<Ctx>({ user: null, loading: true, setAuth: () => {}, refresh: async () => {}, logout: async () => {} });
+export const useAuth = () => useContext(AuthCtx);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const router = useRouter();
+
+  const refresh = useCallback(async () => {
+    try {
+      const raw = localStorage.getItem(USER_KEY);
+      if (raw && localStorage.getItem(TOKEN_KEY)) { setUser(JSON.parse(raw)); return; }
+      const { data } = await authClient.getSession();
+      if (data?.user) {
+        const u: User = { id: data.user.id, name: data.user.name, email: data.user.email, image: data.user.image || undefined, role: ((data.user as any).role || "customer"), phone: (data.user as any).phone || "" };
+        setUser(u); localStorage.setItem(USER_KEY, JSON.stringify(u));
+      } else setUser(null);
+    } catch { setUser(null); } finally { setLoading(false); }
+  }, []);
+
+  useEffect(() => { refresh(); }, [refresh]);
+
+  const setAuth = (token: string, u: User) => {
+    localStorage.setItem(TOKEN_KEY, token);
+    localStorage.setItem(USER_KEY, JSON.stringify(u));
+    setUser(u); setLoading(false);
+  };
+  const logout = async () => {
+    localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY);
+    clearTokenCache(); setUser(null);
+    try { await authClient.signOut(); } catch {}
+    router.push("/login");
+  };
+  return <AuthCtx.Provider value={{ user, loading, setAuth, refresh, logout }}>{children}</AuthCtx.Provider>;
+}
+export { dashboardFor };

@@ -1,0 +1,8 @@
+import PublicLayout from "@/components/PublicLayout";
+export default function Page() {
+  return <PublicLayout><div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+    <h1 className="text-4xl font-extrabold text-eco-950">Privacy Policy</h1>
+    <p className="mt-2 text-sm text-gray-500">Last updated: December 2026</p>
+    <h2 className="mt-8 text-xl font-bold text-gray-900">Information we collect</h2><p className="mt-2 leading-relaxed text-gray-700">We collect your name, email address, phone number, pickup address and collection request details so we can provide waste collection services. Payment details are processed by our payment gateway and are never stored on our servers.</p><h2 className="mt-8 text-xl font-bold text-gray-900">How we use it</h2><p className="mt-2 leading-relaxed text-gray-700">Your information is used to schedule and complete pickups, calculate fees, process payments, send in-app notifications and improve our service areas and categories.</p><h2 className="mt-8 text-xl font-bold text-gray-900">Sharing</h2><p className="mt-2 leading-relaxed text-gray-700">We share only the details an assigned operator needs to complete your pickup. We do not sell personal data to third parties.</p><h2 className="mt-8 text-xl font-bold text-gray-900">Security</h2><p className="mt-2 leading-relaxed text-gray-700">Passwords are stored hashed, API access is token-authenticated, and role-based access controls limit who can view your records.</p><h2 className="mt-8 text-xl font-bold text-gray-900">Your rights</h2><p className="mt-2 leading-relaxed text-gray-700">You can view and update your profile information from your dashboard at any time. Contact support@ecocollect.example for data questions.</p>
+  </div></PublicLayout>;
+}

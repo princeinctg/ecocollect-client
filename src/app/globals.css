@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html, body { overflow-x: hidden; }
+body { @apply bg-white text-gray-900 antialiased; }
+
+/* Animated gradient text (Design 1 green/teal/lime) */
+@keyframes eco-gradient-pan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.eco-gradient-text {
+  background-image: linear-gradient(90deg, #15803d, #16a34a, #0d9488, #65a30d, #22c55e, #15803d);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: eco-gradient-pan 6s ease-in-out infinite;
+}
+.eco-gradient-text-slow { animation-duration: 9s; }
+@media (prefers-reduced-motion: reduce) {
+  .eco-gradient-text { animation: none; background-position: 0% 50%; }
+}
+
+/* Marquee strip */
+@keyframes eco-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.eco-marquee-track { animation: eco-marquee 32s linear infinite; }
+.eco-marquee:hover .eco-marquee-track { animation-play-state: paused; }
+@keyframes eco-leaf-fall {
+  0% { transform: translate3d(0,-5vh,0) rotate(0deg); opacity: 0; }
+  10% { opacity: .55; }
+  90% { opacity: .4; }
+  100% { transform: translate3d(6vw,105vh,0) rotate(320deg); opacity: 0; }
+}
+.eco-leaf { animation: eco-leaf-fall linear infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .eco-marquee-track, .eco-leaf { animation: none; }
+  .eco-leaf { display: none; }
+}
