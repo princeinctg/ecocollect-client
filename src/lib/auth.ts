@@ -33,7 +33,7 @@ export const auth = betterAuth({
     jwt({
       jwt: {
         expirationTime: "1h",
-        definePayload: ({ user }) => ({ role: (user as any).role ?? "customer", phone: (user as any).phone ?? "" }),
+        definePayload: ({ user }) => ({ email: user.email, name: user.name, role: (user as any).role ?? "customer", phone: (user as any).phone ?? "" }),
       },
     }),
   ],
