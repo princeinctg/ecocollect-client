@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useState, ReactNode, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { authClient, clearTokenCache } from "@/lib/auth-client";
+import { authClient, clearTokenCache, getBetterAuthToken } from "@/lib/auth-client";
 import { TOKEN_KEY, USER_KEY, API_URL } from "@/lib/api";
 import { User, dashboardFor } from "@/lib/types";
 
@@ -18,6 +18,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const raw = localStorage.getItem(USER_KEY);
       const tok = localStorage.getItem(TOKEN_KEY);
+      // A live Better Auth (Google/email) session wins over a stale local demo login.
+      try {
+        const { data: sess } = await authClient.getSession();
+        if (sess?.user) {
+          const localEmail = raw ? JSON.parse(raw)?.email : null;
+          if (!tok || localEmail !== sess.user.email) {
+            const u: User = { id: sess.user.id, name: sess.user.name, email: sess.user.email, image: sess.user.image || undefined, role: ((sess.user as any).role || "customer"), phone: (sess.user as any).phone || "" };
+            const baTok = await getBetterAuthToken();
+            if (baTok) localStorage.setItem(TOKEN_KEY, baTok);
+            localStorage.setItem(USER_KEY, JSON.stringify(u));
+            setUser(u); return;
+          }
+        }
+      } catch {}
       if (raw && tok) {
         setUser(JSON.parse(raw));
         try {
