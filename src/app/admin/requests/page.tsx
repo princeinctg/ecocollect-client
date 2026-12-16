@@ -29,9 +29,9 @@ export default function AdminRequests() {
     setErrors(er); if (Object.keys(er).length) return;
     setBusy(true); const id = idOf(selected);
     try {
-      if (action === "approve") await apiTry([`/api/admin/requests/${id}/approve`, `/api/requests/${id}/approve`], { method: "PATCH", body: JSON.stringify({ operatorId, assignedOperator: operatorId }) });
-      if (action === "reassign") await apiTry([`/api/admin/requests/${id}/reassign`, `/api/admin/requests/${id}/assign`, `/api/requests/${id}/reassign`], { method: "PATCH", body: JSON.stringify({ operatorId, assignedOperator: operatorId }) });
-      if (action === "reject") await apiTry([`/api/admin/requests/${id}/reject`, `/api/requests/${id}/reject`], { method: "PATCH", body: JSON.stringify({ reason: reason.trim(), rejectionReason: reason.trim() }) });
+      if (action === "approve") await apiTry([`/api/admin/requests/${id}/approve`, `/api/requests/${id}/approve`], { method: "POST", body: JSON.stringify({ operatorId, assignedOperator: operatorId }) });
+      if (action === "reassign") await apiTry([`/api/admin/requests/${id}/reassign`, `/api/admin/requests/${id}/assign`, `/api/requests/${id}/reassign`], { method: "POST", body: JSON.stringify({ operatorId, assignedOperator: operatorId }) });
+      if (action === "reject") await apiTry([`/api/admin/requests/${id}/reject`, `/api/requests/${id}/reject`], { method: "POST", body: JSON.stringify({ reason: reason.trim(), rejectionReason: reason.trim() }) });
       toast.success(action === "approve" ? "Request approved and operator assigned." : action === "reassign" ? "Operator reassigned." : "Request rejected.");
       setAction(""); setSelected(null); setOperatorId(""); setReason(""); reload();
     } catch (e: any) { toast.error(e.message || "Action failed."); } finally { setBusy(false); }

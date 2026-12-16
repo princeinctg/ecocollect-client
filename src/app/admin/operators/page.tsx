@@ -31,7 +31,7 @@ export default function AdminOperators() {
     const body: any = { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim(), role: "operator", image: form.image.trim() || undefined };
     if (form.password) body.password = form.password;
     try {
-      if (editId) await apiTry([`/api/admin/operators/${editId}`], { method: "PUT", body: JSON.stringify(body) });
+      if (editId) await apiTry([`/api/admin/operators/${editId}`], { method: "PATCH", body: JSON.stringify(body) });
       else await apiTry(["/api/admin/operators"], { method: "POST", body: JSON.stringify(body) });
       toast.success(editId ? "Operator updated." : "Operator account created."); setOpen(false); reload();
     } catch (err: any) { toast.error(err.message || "Could not save operator."); } finally { setBusy(false); }

@@ -53,7 +53,7 @@ export default function Recycling() {
       await apiTry([`/api/operator/recycling/${idOf(r)}`, `/api/operator/requests/${idOf(r)}/recycling`, `/api/requests/${idOf(r)}/recycling`],
         { method: "POST", body: JSON.stringify(body) });
       if (complete) {
-        try { await apiTry([`/api/operator/recycling/${idOf(r)}/complete`, `/api/operator/requests/${idOf(r)}/complete`], { method: "PATCH", body: "{}" }); } catch {}
+        try { await apiTry([`/api/operator/recycling/${idOf(r)}/complete`, `/api/operator/requests/${idOf(r)}/complete`], { method: "POST", body: "{}" }); } catch {}
         toast.success("Request marked as completed.");
       } else toast.success("Recycling information saved.");
       setConfirmDone(null); reload();

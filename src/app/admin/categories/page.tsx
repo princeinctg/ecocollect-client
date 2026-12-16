@@ -30,7 +30,7 @@ export default function AdminCategories() {
     const body = { name: form.name.trim(), description: form.description.trim(), image: form.image.trim(), imageUrl: form.image.trim(),
       pricePerKg: price, examples: form.examples.split(",").map((s) => s.trim()).filter(Boolean), isActive: form.isActive, active: form.isActive };
     try {
-      if (editId) await apiTry([`/api/admin/categories/${editId}`, `/api/categories/${editId}`], { method: "PUT", body: JSON.stringify(body) });
+      if (editId) await apiTry([`/api/admin/categories/${editId}`, `/api/categories/${editId}`], { method: "PATCH", body: JSON.stringify(body) });
       else await apiTry(["/api/admin/categories", "/api/categories"], { method: "POST", body: JSON.stringify(body) });
       toast.success(editId ? "Category updated." : "Category created."); setOpen(false); reload();
     } catch (err: any) { toast.error(err.message || "Could not save category."); } finally { setBusy(false); }

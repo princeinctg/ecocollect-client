@@ -25,7 +25,7 @@ export default function AdminAreas() {
     setBusy(true);
     const body = { name: form.name.trim(), city: form.city.trim(), district: form.city.trim(), description: form.description.trim(), isActive: form.isActive, active: form.isActive };
     try {
-      if (editId) await apiTry([`/api/admin/areas/${editId}`, `/api/areas/${editId}`], { method: "PUT", body: JSON.stringify(body) });
+      if (editId) await apiTry([`/api/admin/areas/${editId}`, `/api/areas/${editId}`], { method: "PATCH", body: JSON.stringify(body) });
       else await apiTry(["/api/admin/areas", "/api/areas"], { method: "POST", body: JSON.stringify(body) });
       toast.success(editId ? "Area updated." : "Service area created."); setOpen(false); reload();
     } catch (err: any) { toast.error(err.message || "Could not save area."); } finally { setBusy(false); }

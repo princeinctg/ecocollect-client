@@ -32,7 +32,7 @@ export default function OperatorRequestDetails() {
     setBusy("schedule");
     try {
       await apiTry([`/api/operator/requests/${id}/schedule`, `/api/requests/${id}/schedule`],
-        { method: "PATCH", body: JSON.stringify({ scheduledDate: sched.date, date: sched.date, scheduledTimeSlot: sched.timeSlot, timeSlot: sched.timeSlot }) });
+        { method: "POST", body: JSON.stringify({ scheduledDate: sched.date, date: sched.date, scheduledTimeSlot: sched.timeSlot, timeSlot: sched.timeSlot }) });
       toast.success("Pickup schedule confirmed."); reload();
     } catch (err: any) { toast.error(err.message || "Could not save schedule."); } finally { setBusy(""); }
   };

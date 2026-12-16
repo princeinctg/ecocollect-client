@@ -27,7 +27,7 @@ export default function Profile() {
     setErrors(er); if (Object.keys(er).length) return;
     setBusy(true);
     try {
-      await apiTry(["/api/users/profile", "/api/profile"], { method: "PUT", body: JSON.stringify({ name: form.name.trim(), phone: form.phone.trim(), image: form.image.trim() || undefined }) });
+      await apiTry(["/api/auth/profile", "/api/profile"], { method: "PATCH", body: JSON.stringify({ name: form.name.trim(), phone: form.phone.trim(), image: form.image.trim() || undefined }) });
       if (user) localStorage.setItem(USER_KEY, JSON.stringify({ ...user, name: form.name.trim(), phone: form.phone.trim(), image: form.image.trim() || undefined }));
       toast.success("Profile updated.");
     } catch (err: any) { toast.error(err.message || "Could not update profile."); }

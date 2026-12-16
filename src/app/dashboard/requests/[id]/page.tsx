@@ -17,7 +17,7 @@ export default function RequestDetails() {
     objFrom(await apiTry([`/api/requests/${id}`, `/api/customer/requests/${id}`]), ["request"]) as WasteRequest, [id]);
   const cancel = async () => {
     setBusy(true);
-    try { await apiTry([`/api/requests/${id}/cancel`, `/api/customer/requests/${id}/cancel`], { method: "PATCH", body: "{}" });
+    try { await apiTry([`/api/requests/${id}/cancel`, `/api/customer/requests/${id}/cancel`], { method: "POST", body: "{}" });
       toast.success("Request cancelled."); setConfirm(false); reload();
     } catch (e: any) { toast.error(e.message || "Could not cancel request."); } finally { setBusy(false); }
   };
