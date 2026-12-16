@@ -7,7 +7,7 @@ import { Loader2, Recycle, ShieldCheck, Truck, User as UserIcon } from "lucide-r
 import PublicLayout from "@/components/PublicLayout";
 import { btn, input, label, FieldError, emailOk } from "@/components/ui";
 import { post, objFrom } from "@/lib/api";
-import { authClient } from "@/lib/auth-client";
+import { authClient, getBetterAuthToken } from "@/lib/auth-client";
 import { useAuth } from "@/context/AuthContext";
 import { dashboardFor } from "@/lib/types";
 
@@ -49,6 +49,8 @@ function LoginForm() {
         const { data, error } = await authClient.signIn.email({ email: email.trim(), password });
         if (error || !data?.user) throw new Error(error?.message || err.message);
         const role = (data.user as any).role || "customer";
+        const baToken = await getBetterAuthToken();
+        if (baToken) setAuth(baToken, { id: data.user.id, name: data.user.name, email: data.user.email, image: data.user.image || undefined, role, phone: (data.user as any).phone || "" } as any);
         toast.success(`Welcome back, ${data.user.name}!`);
         go(role);
       } catch (e2: any) { toast.error(e2.message || "Login failed. Check your email and password."); }

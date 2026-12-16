@@ -7,7 +7,7 @@ import { Loader2, Recycle } from "lucide-react";
 import PublicLayout from "@/components/PublicLayout";
 import { btn, input, label, FieldError, emailOk } from "@/components/ui";
 import { post, objFrom } from "@/lib/api";
-import { authClient } from "@/lib/auth-client";
+import { authClient, getBetterAuthToken } from "@/lib/auth-client";
 import { useAuth } from "@/context/AuthContext";
 
 export default function Register() {
@@ -30,6 +30,8 @@ export default function Register() {
       // Better Auth first (Customer role is forced server-side, input:false)
       const { data, error } = await authClient.signUp.email(payload as any);
       if (error || !data?.user) throw new Error(error?.message || "Registration failed");
+      const baToken = await getBetterAuthToken();
+      if (baToken) setAuth(baToken, { id: data.user.id, name: data.user.name, email: data.user.email, image: data.user.image || undefined, role: "customer", phone: form.phone.trim() } as any);
       toast.success("Account created! Welcome to EcoCollect.");
       router.push("/dashboard");
     } catch (err: any) {
