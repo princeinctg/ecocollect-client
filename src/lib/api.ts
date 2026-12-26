@@ -1,6 +1,10 @@
 import { getBetterAuthToken } from "./auth-client";
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/$/, "");
+// Render is retired for EcoCollect (free instance hours exhausted, service
+// suspended 2026-12-26). Hardcode the Vercel API so a stale
+// NEXT_PUBLIC_API_URL in the Vercel project can never point the live site
+// back at the dead Render backend.
+export const API_URL = "https://ecocollect-api-backup.vercel.app";
 export const TOKEN_KEY = "ecocollect_token";
 export const USER_KEY = "ecocollect_user";
 
