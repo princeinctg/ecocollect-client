@@ -2,7 +2,10 @@ import { createAuthClient } from "better-auth/react";
 import { jwtClient } from "better-auth/client/plugins";
 
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL || undefined,
+  // Strip trailing slash(es): a pasted "https://…vercel.app/" value must
+  // not produce double-slash auth URLs. Unset = same origin (correct for
+  // both the Vercel and Render frontends).
+  baseURL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL?.trim().replace(/\/+$/, "") || undefined,
   plugins: [jwtClient()],
 });
 export const { useSession, signIn, signUp, signOut, getSession } = authClient;
